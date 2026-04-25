@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium UI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+  background:#f5f7fb;
+}
+.card{
+  max-width:380px;
+  margin:40px auto;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  overflow:hidden;
+}
+.header{
+  background:linear-gradient(135deg,#3b82f6,#6366f1);
+  color:#fff;
+  padding:25px;
+}
+.header h2{font-size:22px;margin-bottom:5px;}
+.tabs{
+  display:flex;
+  background:#f1f3f6;
+  border-radius:12px;
+  margin:15px;
+}
+.tab{
+  flex:1;
+  padding:10px;
+  text-align:center;
+  cursor:pointer;
+  border-radius:12px;
+  font-weight:500;
+}
+.active{
+  background:#fff;
+  color:#3b82f6;
+  box-shadow:0 3px 8px rgba(0,0,0,0.05);
+}
+.form{padding:20px;}
+.input{
+  margin-bottom:15px;
+}
+.input input{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+  background:#f9fafb;
+  font-size:14px;
+}
+.btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#3b82f6,#6366f1);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.btn:hover{opacity:0.9;}/* BONUS MODAL */ .modal{ position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; } .modal-content{ background:#fff; padding:25px; border-radius:20px; width:300px; text-align:center; animation:zoomIn 0.4s ease; } @keyframes zoomIn{ from{transform:scale(0.6);opacity:0;} to{transform:scale(1);opacity:1;} } .rupee{ font-size:40px; color:#facc15; margin-bottom:10px; } .link-btn{ background:#22c55e; margin-top:10px; } </style>
+
+</head>
+<body><div class="card" id="auth">
+  <div class="header">
+    <h2>Welcome</h2>
+    <p>Please login or register</p>
+  </div>  <div class="tabs">
+    <div class="tab active" onclick="showRegister()">Register</div>
+    <div class="tab" onclick="showLogin()">Login</div>
+  </div>  <div class="form" id="register">
+    <div class="input"><input placeholder="Phone Number"></div>
+    <div class="input"><input type="password" placeholder="Create Password"></div>
+    <button class="btn" onclick="openBonus()">Register</button>
+  </div>  <div class="form" id="login" style="display:none;">
+    <div class="input"><input placeholder="Phone Number"></div>
+    <div class="input"><input type="password" placeholder="Password"></div>
+    <button class="btn" onclick="openBonus()">Login</button>
+  </div>
+</div><!-- BONUS POPUP --><div class="modal" id="bonus">
+  <div class="modal-content">
+    <div class="rupee">₹</div>
+    <h3>Get ₹77 - ₹777</h3>
+    <p>Welcome Bonus</p>
+    <button class="btn" onclick="showChannel()">Claim Now</button>
+  </div>
+</div><!-- CHANNEL PAGE --><div class="card" id="channel" style="display:none; text-align:center; padding:20px;">
+  <h3>Join Channel Required</h3>
+  <p>Continue karne ke liye channel join karein</p>
+  <a href="https://t.me/demo_channel" target="_blank">
+    <button class="btn link-btn">Join Channel</button>
+  </a>
+</div><script>
+function showRegister(){
+  document.getElementById('register').style.display='block';
+  document.getElementById('login').style.display='none';
+}
+function showLogin(){
+  document.getElementById('register').style.display='none';
+  document.getElementById('login').style.display='block';
+}
+function openBonus(){
+  document.getElementById('bonus').style.display='flex';
+}
+function showChannel(){
+  document.getElementById('bonus').style.display='none';
+  document.getElementById('auth').style.display='none';
+  document.getElementById('channel').style.display='block';
+}
+</script></body>
+</html>
